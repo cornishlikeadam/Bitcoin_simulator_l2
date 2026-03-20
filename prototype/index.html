@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Ordinal Viewer Prototype & Live Feed</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <span class="logo">₿</span>
+                <h1>Ordinal Explorer & Minter</h1>
+            </div>
+            <p class="subtitle">Live simulation, Wallet Integrations, and Real-Time Ecosystem Feed</p>
+            
+            <div class="wallet-section">
+                <button id="connectWalletBtn" class="secondary-btn">Connect Wallet</button>
+                <span id="walletAddressDisplay" class="mono hidden"></span>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-target="minter-view">Minter Simulation</button>
+                <button class="tab-btn" data-target="explorer-view">Live Ecosystem (Mainnet)</button>
+            </div>
+        </header>
+
+        <!-- MINTER VIEW -->
+        <main id="minter-view" class="view active">
+            <div class="dashboard-area">
+                <div class="control-panel">
+                    <div class="input-section">
+                        <h2>Inscribe New Artifact</h2>
+                        <div class="form-group">
+                            <label for="inscriptionData">Stylized Transcription (Data payload)</label>
+                            <textarea id="inscriptionData" rows="4" placeholder='{"p":"brc-20","op":"mint","tick":"ordi","amt":"1000"}'></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="btcAddress">Destination BTC Address</label>
+                            <input type="text" id="btcAddress" placeholder="bc1q..." value="">
+                        </div>
+                        <button id="inscribeBtn" class="primary-btn">Sign & Broadcast</button>
+                    </div>
+
+                    <div class="terminal-panel" id="terminal">
+                        <div class="terminal-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="title">bitcoin-node</span>
+                        </div>
+                        <div class="terminal-content" id="terminalContent">
+                            <p>> System ready. Awaiting payload...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visualization-panel">
+                    <div class="satoshi-container" id="satoshi">
+                        <div class="core-satoshi"></div>
+                        <div class="inscription-layer" id="inscription">
+                            <div class="data-stream" id="dataStream">WAITING...</div>
+                            <div class="hex-ring"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="status-panel mt-4">
+                        <p>Status: <span id="statusText" class="status-waiting">Uninscribed</span></p>
+                        <p>Sat Number: <span class="mono">1938502910485</span></p>
+                        <p>Block Height: <span class="mono">Pending</span></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- EXPLORER VIEW (REAL MAINNET DATA) -->
+        <main id="explorer-view" class="view hidden">
+            <div class="ecosystem-layout">
+                
+                <!-- Left: Live Mempool Feed -->
+                <div class="mempool-section">
+                    <div class="section-header">
+                        <h2>Live Mempool Feed <span class="pulse-dot"></span></h2>
+                        <p class="subtitle mt-1">Streaming metrics via mempool.space WebSocket</p>
+                    </div>
+                    <div class="mempool-feed-container" id="mempoolFeed">
+                        <div class="mempool-placeholder">Connecting to mempool.space...</div>
+                    </div>
+                </div>
+
+                <!-- Right: Ordinals Gallery -->
+                <div class="gallery-section">
+                    <div class="section-header">
+                        <h2>Latest Mainnet Inscriptions</h2>
+                        <button id="refreshExplorerBtn" class="secondary-btn small-btn">Refresh Gallery</button>
+                    </div>
+                    
+                    <div id="loadingExplorer" class="loading-indicator">
+                        <div class="spinner"></div>
+                        <p>Fetching real NFTs/Tokens...</p>
+                    </div>
+
+                    <div id="explorerGrid" class="explorer-grid hidden">
+                        <!-- Data will be populated here -->
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <footer>
+            <p>Research prototype by <a href="https://github.com/cornishlikeadam">Kendren</a></p>
+        </footer>
+    </div>
+
+    <!-- WALLET MODAL -->
+    <div id="walletModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Connect Your Wallet</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <p class="modal-desc">Select your preferred Bitcoin wallet to authorize and sign transactions.</p>
+            
+            <div id="walletError" class="wallet-error hidden">Extension not found.</div>
+
+            <div class="wallet-options">
+                <button class="wallet-btn" id="btnUnisat">
+                    <div class="wallet-icon unisat-icon">U</div>
+                    <span>UniSat Wallet</span>
+                </button>
+                <button class="wallet-btn" id="btnXverse">
+                    <div class="wallet-icon xverse-icon">X</div>
+                    <span>Xverse</span>
+                </button>
+            </div>
+            <div class="modal-divider">or</div>
+            <button class="secondary-btn" id="btnSimulate" style="width:100%">Simulate Connection (Prototype Mode)</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

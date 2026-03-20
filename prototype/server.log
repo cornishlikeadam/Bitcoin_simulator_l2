@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/kjcornish/.gemini/antigravity/scratch/bitcoin-ordinals-research/prototype/server.py", line 71, in <module>
+    with socketserver.TCPServer(("", PORT), ProxyHTTPRequestHandler) as httpd:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 452, in __init__
+    self.server_bind()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 466, in server_bind
+    self.socket.bind(self.server_address)
+OSError: [Errno 48] Address already in use
